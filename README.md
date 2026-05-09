@@ -27,57 +27,12 @@ In terms of initial sampling strategy, this paper uses Latin Hypercube Sampling 
 
 In order to systematically evaluate the performance of different multi-objective optimization algorithms, this paper selects the ZDT series standard test functions as the benchmark test set. This series of functions was proposed by Zitzler, Deb and Thiele in 2000, and is still the most widely used standard evaluation tool in the field of multi-objective evolutionary algorithms. Its core value is that the real Pareto-optimal front of each test function has a clear analytical expression, which enables researchers to quantify the performance of the algorithm in the two dimensions of convergence and diversity without relying on approximation or human judgment. In this paper, four typical problems from ZDT1 to ZDT4 are selected from the ZDT series, which cover several common types of difficulties in multi-objective optimization.
 
-**ZDT1：**
-$$
-\begin{aligned}
-\text{Minimize} \quad & f_1(x) = x_1 \\
-\text{Minimize} \quad & f_2(x) = g(x) \cdot \left[ 1 - \sqrt{\frac{f_1(x)}{g(x)}} \right] \\
-\text{where} \quad & g(x) = 1 + \frac{9}{n-1} \sum_{i=2}^{n} x_i
-\end{aligned}
-$$
-**ZDT2:**
-$$
-\begin{aligned}
-\text{Minimize} \quad & f_1(x) = x_1 \\
-\text{Minimize} \quad & f_2(x) = g(x) \cdot \left[ 1 - \left( \frac{f_1(x)}{g(x)} \right)^2 \right] \\
-\text{where} \quad & g(x) = 1 + \frac{9}{n-1} \sum_{i=2}^{n} x_i
-\end{aligned}
-$$
-**ZDT3：**
-$$
-\begin{aligned}
-\text{Minimize} \quad & f_1(x) = x_1 \\
-\text{Minimize} \quad & f_2(x) = g(x) \cdot \left[ 1 - \sqrt{\frac{f_1(x)}{g(x)}} - \frac{f_1(x)}{g(x)} \cdot \sin(10\pi f_1(x)) \right] \\
-\text{where} \quad & g(x) = 1 + \frac{9}{n-1} \sum_{i=2}^{n} x_i \end{aligned}
-$$
-**ZDT4：**
-$$
-\begin{aligned}
-\text{Minimize} \quad & f_1(x) = x_1 \\
-\text{Minimize} \quad & f_2(x) = g(x) \cdot \left[ 1 - \sqrt{\frac{f_1(x)}{g(x)}} \right] \\
-\text{where} \quad & g(x) = 1 + 10(n-1) + \sum_{i=2}^{n} \left[ x_i^2 - 10\cos(4\pi x_i) \right]
-\end{aligned}
-$$
-
 ## 2. Williams-otto Process
 
 The Williams-Otto continuous reaction process is used as an industrial case. It is a classical benchmark problem in the field of chemical process control and optimization. It is often used to evaluate the performance of optimization algorithms in nonlinear, multivariable and multi-objective scenarios. There are three continuous chemical reactions in the reactor of Williams-Otto process, and the reaction network is expressed as :
-$$
-\begin{aligned}
-A + B \xrightarrow{k_1} C \\
-C + B \xrightarrow{k_2} P + E \\
-P + C \xrightarrow{k_3} G
-\end{aligned}
-$$
-Among them, A and B are the feed reactants, C is the intermediate product, P is the target product, E is the by-product, and G is the waste to be discharged.
+
 This paper considers two optimization objectives with direct economic and environmental significance in actual production. The first objective is to maximize the cumulative yield of the target product P, which is defined as the total outflow of product P in the time interval from the start of the process to the steady state :
-$$
-J_1 = \int_{0}^{t_f} F_{pP}(\tau) \, d\tau
-$$
-The second objective is to minimize the emission of waste G, that is, the cumulative amount of waste flow G in the same time interval :
-$$
-J_2 = \int_{0}^{t_f} F_{WG}(\tau) \, d\tau
-$$
+
 ## 3.MOBO
 
 Bayesian optimization ( BO ) is a sample-efficient global optimization method for black-box functions. Its core advantage is that it can approach the optimal solution with only a small amount of objective function evaluation, which is especially suitable for complex scenarios where the expression of the objective function is unknown, non-convex, multi-peak and the evaluation cost is relatively high. In essence, this method will transform the optimization process into a sequential decision-making problem through Bayesian theorem, and then use the probability model to quantify the uncertainty of the objective function, so as to guide the selection of sampling points, so as to achieve a balance between exploration and utilization, and finally achieve a more efficient optimization goal.
